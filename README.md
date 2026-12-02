@@ -11,6 +11,17 @@ npm test           # unit tests (Karma)
 npm run build      # output in dist/profile-site/browser
 ```
 
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`: install, unit tests, build with
+`--base-href /profile-site/`, then deploy to GitHub Pages at https://justindego.github.io/profile-site/.
+A failing test stops the deploy. You can also run it by hand from the Actions tab (Run workflow).
+
+One-time setup: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+If the repo is ever renamed, or a custom domain is added, update `build:pages` in `package.json`
+(use `--base-href /` for a custom domain or a `justindego.github.io` repo).
+
 ## Where things live
 
 ```
