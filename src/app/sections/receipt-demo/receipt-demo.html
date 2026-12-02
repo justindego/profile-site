@@ -1,0 +1,149 @@
+<section id="demo" class="block" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Budget Buddy · how a receipt becomes a budget line</p>
+      <h2 id="demo-title">Scan a till slip</h2>
+      <p>
+        Budget Buddy is a shared household budget for couples. Here is its receipt pipeline step by step, using a
+        sample slip. The language model only reads the slip. A separate classifier picks the category, and nothing is
+        written until a person confirms.
+      </p>
+    </div>
+
+    <div class="demo">
+      <!-- Step list -->
+      <ol class="steps">
+        @for (item of steps; track item.step) {
+          <li>
+            <button
+              type="button"
+              [class.done]="item.step < current()"
+              [attr.aria-current]="item.step === current() ? 'step' : null"
+              (click)="goTo(item.step)"
+            >
+              <span class="number">{{ item.step + 1 }}</span>
+              <span>
+                <b>{{ item.title }}</b>
+                <small>{{ item.description }}</small>
+              </span>
+            </button>
+          </li>
+        }
+      </ol>
+
+      <!-- Screen for the current step -->
+      <div class="screen" aria-live="polite">
+        <div class="screen-bar">
+          <b>{{ currentTitle() }}</b>
+          <span class="example">Example data</span>
+        </div>
+
+        @switch (current()) {
+          @case (ReceiptStep.PhotoIn) {
+            <p class="note">
+              Slips and pay-app screenshots are shrunk on the phone, then uploaded to private storage for the household.
+            </p>
+            <pre class="slip">{{ slipHeader }}
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░
+  ░░░░░░░ photo ░░░░░░░░░░░░</pre>
+          }
+
+          @case (ReceiptStep.Read) {
+            <p class="note">
+              The vision model produces a plain transcript. Google Pay and Samsung Pay screenshots go through a
+              dedicated parser instead, with no model call.
+            </p>
+            <pre class="slip">{{ receipt.transcript }}</pre>
+          }
+
+          @case (ReceiptStep.Extract) {
+            <dl class="fields">
+              <dt>merchant</dt>
+              <dd>{{ receipt.merchant }}</dd>
+              <dt>date</dt>
+              <dd>{{ receipt.date }}</dd>
+              <dt>total</dt>
+              <dd>{{ receipt.total | currency: 'ZAR' : 'symbol-narrow' : '1.2-2' }}</dd>
+              <dt>items</dt>
+              <dd>{{ receipt.itemCount }}</dd>
+            </dl>
+            <p class="ok">✓ Matches the schema. A malformed reply fails loudly and never falls back to a guess.</p>
+          }
+
+          @case (ReceiptStep.Classify) {
+            <div class="scores">
+              @for (score of receipt.scores; track score.category; let first = $first) {
+                <div class="score" [class.top]="first">
+                  <span>{{ score.category }}</span>
+                  <span class="track"><span class="fill" [style.width.%]="score.probability * 100"></span></span>
+                  <span class="pct">{{ score.probability | number: '1.2-2' }}</span>
+                </div>
+              }
+            </div>
+            <p class="threshold">
+              Confidence threshold {{ threshold | number: '1.2-2' }} · "{{ topScore.category }}" clears it, so it is
+              pre-selected
+            </p>
+            <p class="note">
+              The categories come from the household's own budget, so renaming one needs no code change. "Unmatched" is
+              always an option.
+            </p>
+          }
+
+          @case (ReceiptStep.Confirm) {
+            @if (confirmed()) {
+              <p class="toast">
+                Added {{ receipt.total | currency: 'ZAR' : 'symbol-narrow' : '1.2-2' }} to {{ selectedCategory }} →
+                {{ selectedLine }}.
+              </p>
+              <p class="note">
+                The amount and the receipt's "applied" flag are written in one transaction, so tapping twice cannot
+                count the slip twice. Your partner's phone updates straight away.
+              </p>
+              <div class="controls">
+                <button type="button" class="btn ghost" (click)="restart()">Scan another</button>
+              </div>
+            } @else {
+              <div class="review">
+                <label for="review-category">
+                  Category
+                  <select id="review-category" [(ngModel)]="selectedCategory">
+                    @for (category of receipt.categories; track category) {
+                      <option [value]="category">{{ category }}</option>
+                    }
+                  </select>
+                </label>
+                <label for="review-line">
+                  Budget line
+                  <select id="review-line" [(ngModel)]="selectedLine">
+                    @for (line of receipt.budgetLines; track line) {
+                      <option [value]="line">{{ line }}</option>
+                    }
+                  </select>
+                </label>
+                <dl class="fields">
+                  <dt>amount</dt>
+                  <dd>{{ receipt.total | currency: 'ZAR' : 'symbol-narrow' : '1.2-2' }}</dd>
+                </dl>
+              </div>
+            }
+          }
+        }
+
+        @if (!confirmed()) {
+          <div class="controls">
+            @if (!isFirst()) {
+              <button type="button" class="btn ghost" (click)="back()">Back</button>
+            }
+            @if (isLast()) {
+              <button type="button" class="btn" (click)="confirm()">Confirm and add</button>
+            } @else {
+              <button type="button" class="btn" (click)="next()">Next step</button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

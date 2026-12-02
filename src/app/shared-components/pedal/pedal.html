@@ -1,0 +1,23 @@
+<button
+  type="button"
+  class="pedal"
+  [class.engaged]="engaged()"
+  [attr.aria-pressed]="engaged()"
+  [style.--knob-angle.deg]="pedal().knobAngle"
+  (click)="toggled.emit()"
+>
+  <span class="top">
+    <span class="knobs" aria-hidden="true">
+      <span class="knob"></span>
+      <span class="knob second"></span>
+    </span>
+    <span class="led" aria-hidden="true"></span>
+  </span>
+
+  <span class="label">
+    <span class="kind">{{ pedal().kind }}</span>
+    <span class="name">{{ pedal().name }}</span>
+  </span>
+
+  <span class="footswitch" aria-hidden="true"></span>
+</button>

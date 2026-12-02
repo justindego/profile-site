@@ -1,0 +1,21 @@
+<section class="block" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Toolbox</p>
+      <h2 id="skills-title">What I work with</h2>
+    </div>
+
+    <div class="groups">
+      @for (group of profile.skillGroups; track group.title) {
+        <div>
+          <h3>{{ group.title }}</h3>
+          <div class="tags">
+            @for (skill of group.skills; track skill) {
+              <span class="tag">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

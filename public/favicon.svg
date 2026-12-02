@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Small-size version of brand/mark.svg: no knobs, thicker letters, so it reads at 16px. -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#20242b"/>
+  <circle cx="51" cy="11" r="4.5" fill="#ff4a3d"/>
+  <path d="M24 21 V42 A7 7 0 0 1 10 42" fill="none" stroke="#eef0ea" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33.5 18.5 H39 A17 17 0 0 1 39 52.5 H33.5 Z M39.5 26 A9.5 9.5 0 0 1 39.5 45 Z" fill="#8ea2ff" fill-rule="evenodd" stroke="#8ea2ff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

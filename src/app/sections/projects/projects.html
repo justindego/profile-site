@@ -1,0 +1,25 @@
+<section id="work" class="block" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Selected projects</p>
+      <h2 id="work-title">Things I've built</h2>
+      <p>
+        Work projects are described at a high level, out of respect for my employer's and clients' intellectual
+        property. The personal projects go deeper.
+      </p>
+    </div>
+
+    @if (filter.visibleProjects().length) {
+      <div class="grid">
+        @for (project of filter.visibleProjects(); track project.title) {
+          <app-project-card [project]="project" />
+        }
+      </div>
+    } @else {
+      <p class="empty">
+        No project uses every pedal you've switched on. Switch one off, or
+        <button type="button" class="link-button" (click)="filter.reset()">reset the chain</button>.
+      </p>
+    }
+  </div>
+</section>

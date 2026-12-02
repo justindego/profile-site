@@ -1,0 +1,39 @@
+<article class="card">
+  <div class="row">
+    <h3>{{ project().title }}</h3>
+    <span class="where">{{ project().where }}</span>
+  </div>
+
+  <div class="badges">
+    @if (isWork()) {
+      <span class="badge work">Work · high level</span>
+    } @else {
+      <span class="badge">Personal</span>
+    }
+    @if (isInDevelopment()) {
+      <span class="badge in-dev">In development</span>
+    }
+  </div>
+
+  <p>{{ project().summary }}</p>
+
+  <div class="tags">
+    @for (pedal of stackPedals(); track pedal.id) {
+      <span class="tag" [class.hit]="filter.isEngaged(pedal.id)">{{ pedal.name }}</span>
+    }
+    @for (tag of project().tags; track tag) {
+      <span class="tag">{{ tag }}</span>
+    }
+  </div>
+
+  @if (project().details.length) {
+    <details>
+      <summary>How it works</summary>
+      <ul>
+        @for (detail of project().details; track $index) {
+          <li>{{ detail }}</li>
+        }
+      </ul>
+    </details>
+  }
+</article>

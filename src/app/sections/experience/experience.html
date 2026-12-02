@@ -1,0 +1,35 @@
+<section id="experience" class="block" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Experience &amp; education</p>
+      <h2 id="experience-title">Where I've worked</h2>
+    </div>
+
+    <div class="timeline">
+      @for (entry of profile.timeline; track entry.title) {
+        <article class="entry">
+          <div class="when">{{ entry.when }}</div>
+          <div>
+            <h3>{{ entry.title }}</h3>
+
+            @if (entry.roles.length > 1) {
+              <!-- More than one role means a promotion path -->
+              <div class="promotions">
+                @for (role of entry.roles; track role; let last = $last) {
+                  <span class="role-chip">{{ role }}</span>
+                  @if (!last) {
+                    <span aria-hidden="true">→</span>
+                  }
+                }
+              </div>
+            } @else if (entry.roles.length === 1) {
+              <div class="role">{{ entry.roles[0] }}</div>
+            }
+
+            <p>{{ entry.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

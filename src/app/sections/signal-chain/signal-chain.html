@@ -1,0 +1,30 @@
+<section class="wrap chain-section" aria-labelledby="chain-title">
+  <div class="head">
+    <h2 id="chain-title" class="eyebrow">My signal chain</h2>
+    <p>Stomp a pedal to filter the projects below by that stack.</p>
+  </div>
+
+  <div class="chain">
+    <div class="jack">Input<b>Idea</b></div>
+
+    @for (pedal of profile.pedals; track pedal.id) {
+      <span class="cable" [class.live]="isLive()"></span>
+      <app-pedal [pedal]="pedal" [engaged]="filter.isEngaged(pedal.id)" (toggled)="filter.toggle(pedal.id)" />
+    }
+
+    <span class="cable" [class.live]="isLive()"></span>
+    <div class="jack">Output<b>Shipped</b></div>
+  </div>
+
+  <div class="status" aria-live="polite">
+    @if (isLive()) {
+      <span>
+        Engaged: <b>{{ filter.engagedNames().join(' + ') }}</b> ·
+        {{ filter.visibleProjects().length }} of {{ totalProjects }} projects
+      </span>
+      <button type="button" class="link-button" (click)="filter.reset()">Bypass all</button>
+    } @else {
+      <span>All pedals bypassed · showing all {{ totalProjects }} projects</span>
+    }
+  </div>
+</section>

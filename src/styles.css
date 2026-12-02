@@ -1,1 +1,203 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Global styles: colour tokens (light + dark), fonts, and a few shared classes
+ * used by more than one section. Component-specific styles live next to each component.
+ */
+
+:root {
+  --bg: #f2f3ef;
+  --surface: #ffffff;
+  --ink: #181b20;
+  --muted: #5b616b;
+  --line: #d9dcd5;
+  --accent: #2443c9;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4e8fb;
+  --led: #e2382b;
+  --led-off: #c9ccc5;
+  --pedal: #20242b;
+  --pedal-ink: #eef0ea;
+  --pedal-line: #3a3f48;
+  --good: #1f8a5b;
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  color-scheme: light;
+}
+
+/* Dark palette: applies from the OS setting unless the visitor chose light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121418;
+    --surface: #1a1d23;
+    --ink: #eceee8;
+    --muted: #9aa1ab;
+    --line: #2b3038;
+    --accent: #8ea2ff;
+    --accent-ink: #0e1124;
+    --accent-soft: #1f2645;
+    --led: #ff5a4a;
+    --led-off: #3a3f48;
+    --pedal: #262a32;
+    --pedal-line: #3d434d;
+    --good: #4cc38a;
+    color-scheme: dark;
+  }
+}
+
+/* Same dark palette when the visitor picks dark with the toggle. */
+:root[data-theme='dark'] {
+  --bg: #121418;
+  --surface: #1a1d23;
+  --ink: #eceee8;
+  --muted: #9aa1ab;
+  --line: #2b3038;
+  --accent: #8ea2ff;
+  --accent-ink: #0e1124;
+  --accent-soft: #1f2645;
+  --led: #ff5a4a;
+  --led-off: #3a3f48;
+  --pedal: #262a32;
+  --pedal-line: #3d434d;
+  --good: #4cc38a;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- shared classes ---------- */
+
+/** Centred page column with a safe side gutter. */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/** Small uppercase label above a heading. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/** A content section with a divider above it. */
+.block {
+  display: block;
+  padding-block: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.section-head p {
+  max-width: 64ch;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 0.78rem;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,135 @@
+/* Pedals share the chain's width equally and can shrink to fit. */
+:host {
+  display: block;
+  /* 140px when there is room; shrinks with the cables when there isn't. */
+  flex: 0 1 140px;
+  min-width: 0;
+  position: relative;
+}
+
+/* A hovered pedal sits above its neighbours and the cables. */
+:host(:hover),
+:host(:focus-within) {
+  z-index: 2;
+}
+
+.pedal {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  padding: 12px 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pedal);
+  color: var(--pedal-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--pedal-line), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s;
+}
+
+.pedal:hover {
+  transform: translateY(-2px);
+}
+
+.pedal:active {
+  transform: translateY(1px);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--led-off);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.engaged .led {
+  background: var(--led);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--led) 70%, transparent);
+}
+
+.knobs {
+  display: flex;
+  gap: 6px;
+}
+
+.knob {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5b616b, #1a1d22);
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+/* The pointer line on each knob. Turns when the pedal is on. */
+.knob::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #eef0ea;
+  transform-origin: 1px 8px;
+  transform: rotate(var(--knob-angle, -40deg));
+  transition: transform 0.4s;
+}
+
+.knob.second::after {
+  transform: rotate(calc(var(--knob-angle, -40deg) + 40deg));
+}
+
+.engaged .knob::after {
+  transform: rotate(calc(var(--knob-angle, -40deg) + 70deg));
+}
+
+.engaged .knob.second::after {
+  transform: rotate(calc(var(--knob-angle, -40deg) + 110deg));
+}
+
+.label {
+  display: grid;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.kind,
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.footswitch {
+  justify-self: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #cfd3cc, #7d828a);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}

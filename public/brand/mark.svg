@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Justin De Gois">
+  <!-- Brand mark: a stomp-box pedal with a JD monogram. J = ink, D = signal blue, red LED = "on". -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3039"/>
+      <stop offset="1" stop-color="#1a1d23"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#6a717c"/>
+      <stop offset="1" stop-color="#16181d"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff5a4a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- pedal body -->
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#body)"/>
+  <rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#454b56" stroke-width="4"/>
+
+  <!-- knobs -->
+  <circle cx="122" cy="122" r="30" fill="url(#knob)" stroke="#0c0d10" stroke-width="3"/>
+  <line x1="122" y1="122" x2="104" y2="102" stroke="#eef0ea" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="204" cy="122" r="30" fill="url(#knob)" stroke="#0c0d10" stroke-width="3"/>
+  <line x1="204" y1="122" x2="226" y2="104" stroke="#eef0ea" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- LED, on -->
+  <circle cx="390" cy="122" r="48" fill="url(#glow)"/>
+  <circle cx="390" cy="122" r="20" fill="#ff4a3d"/>
+  <circle cx="384" cy="116" r="6" fill="#ffd2cc"/>
+
+  <!-- J -->
+  <path d="M212 222 V332 A52 52 0 0 1 108 332" fill="none" stroke="#eef0ea" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- D -->
+  <path d="M276 203 H322 A102 102 0 0 1 322 407 H276 Z M322 241 A64 64 0 0 1 322 369 Z" fill="#8ea2ff" fill-rule="evenodd" stroke="#8ea2ff" stroke-width="16" stroke-linejoin="round"/>
+</svg>

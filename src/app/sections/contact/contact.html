@@ -1,0 +1,24 @@
+<section id="contact" class="block" aria-labelledby="contact-title">
+  <div class="wrap content">
+    <p class="eyebrow">Output</p>
+    <h2 id="contact-title">Let's plug in.</h2>
+
+    <div class="outputs">
+      <div class="output">
+        <span class="eyebrow">Email</span>
+        <span #emailText class="value">{{ contact.email }}</span>
+        <button type="button" class="copy" (click)="copyEmail()">{{ copyLabel() }}</button>
+      </div>
+
+      <a class="output" [href]="contact.githubUrl" target="_blank" rel="noopener">
+        <span class="eyebrow">GitHub ↗</span>
+        <span class="value">{{ contact.githubLabel }}</span>
+      </a>
+
+      <a class="output" [href]="contact.linkedinUrl" target="_blank" rel="noopener">
+        <span class="eyebrow">LinkedIn ↗</span>
+        <span class="value">{{ contact.linkedinLabel }}</span>
+      </a>
+    </div>
+  </div>
+</section>

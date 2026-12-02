@@ -6,20 +6,36 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideZonelessChangeDetection()]
+      providers: [provideZonelessChangeDetection()],
     }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('should render the headline and every project card', async () => {
     const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, profile-site');
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+
+    expect(page.querySelector('h1')?.textContent).toContain('From the database');
+    expect(page.querySelectorAll('app-project-card').length).toBe(8);
+  });
+
+  it('should filter projects when a pedal is switched on', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+
+    const cppPedal = [...page.querySelectorAll<HTMLButtonElement>('app-pedal button')].find((button) =>
+      button.textContent?.includes('C++ DSP'),
+    );
+    cppPedal?.click();
+    await fixture.whenStable();
+
+    const titles = [...page.querySelectorAll('app-project-card h3')].map((h3) => h3.textContent?.trim());
+    expect(titles).toEqual(['Pi-FX']);
   });
 });

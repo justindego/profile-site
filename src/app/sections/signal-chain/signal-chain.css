@@ -1,0 +1,88 @@
+.chain-section {
+  padding-block: 8px 40px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.head p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/*
+ * The chain always fits the page width: pedals share the row equally.
+ * No overflow container here, so a lifted (hovered) pedal is never clipped.
+ */
+.chain {
+  display: flex;
+  align-items: stretch;
+  padding-block: 4px 6px;
+}
+
+.jack {
+  display: grid;
+  place-content: center;
+  padding: 0 14px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.jack b {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.cable {
+  /* Cables stretch to fill spare width, and shrink first when space is tight. */
+  flex: 1 1 16px;
+  min-width: 8px;
+  align-self: center;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 0.3s;
+}
+
+.cable.live {
+  background: var(--accent);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Narrow screens: drop the jacks and cables, show the pedals as a 3 × 2 board. */
+@media (max-width: 760px) {
+  .chain {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .jack,
+  .cable {
+    display: none;
+  }
+}
