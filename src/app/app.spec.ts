@@ -24,6 +24,15 @@ describe('App', () => {
     expect(page.querySelectorAll('app-project-card').length).toBe(8);
   });
 
+  it('should link the CV PDF as a download in the header and contact section', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const links = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('a[download]');
+
+    expect(links.length).toBe(2);
+    links.forEach((link) => expect(link.getAttribute('href')).toBe('Justin-De-Gois-CV.pdf'));
+  });
+
   it('should filter projects when a pedal is switched on', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

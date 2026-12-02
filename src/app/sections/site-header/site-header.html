@@ -14,8 +14,11 @@
       </ul>
     </nav>
 
-    <button type="button" class="theme-toggle" aria-label="Switch colour theme" (click)="theme.toggle()">
-      Theme
-    </button>
+    <div class="actions">
+      <a class="cv" [href]="contact.cvUrl" [attr.download]="contact.cvFileName">CV ↓</a>
+      <button type="button" class="theme-toggle" aria-label="Switch colour theme" (click)="theme.toggle()">
+        Theme
+      </button>
+    </div>
   </div>
 </header>

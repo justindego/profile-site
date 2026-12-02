@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { ProfileService } from '../../services/profile.service';
 import { ThemeService } from '../../services/theme.service';
 
 @Component({
@@ -8,4 +9,5 @@ import { ThemeService } from '../../services/theme.service';
 })
 export class SiteHeaderComponent {
   protected readonly theme = inject(ThemeService);
+  protected readonly contact = inject(ProfileService).contact;
 }

@@ -33,6 +33,18 @@ a.output:hover {
   border-color: var(--accent);
 }
 
+/* The CV card is the main call to action, so it's filled with the accent. */
+.output.cv {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.output.cv .eyebrow {
+  color: inherit;
+  opacity: 0.8;
+}
+
 .value {
   font-weight: 600;
   overflow-wrap: anywhere;

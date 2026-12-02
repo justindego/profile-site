@@ -178,6 +178,8 @@ export class ProfileService {
     githubLabel: 'github.com/justindego',
     linkedinUrl: 'https://www.linkedin.com/in/justin-de-gois',
     linkedinLabel: 'linkedin.com/in/justin-de-gois',
+    cvUrl: 'Justin-De-Gois-CV.pdf',
+    cvFileName: 'Justin-De-Gois-CV.pdf',
   };
 
   readonly receiptSteps: ReceiptStepInfo[] = [

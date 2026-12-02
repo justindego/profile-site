@@ -48,6 +48,22 @@ ul a:hover {
   color: var(--ink);
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
 .theme-toggle {
   font: inherit;
   font-size: 0.8rem;
